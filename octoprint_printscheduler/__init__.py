@@ -121,6 +121,9 @@ class PrintschedulerPlugin(octoprint.plugin.SettingsPlugin,
 
     # ~~ TemplatePlugin mixin
 
+    def is_template_autoescaped(self):
+        return True
+
     def get_template_vars(self):
         return {"plugin_version": self._plugin_version}
 
@@ -138,8 +141,8 @@ class PrintschedulerPlugin(octoprint.plugin.SettingsPlugin,
                 "user": "jneilliii",
                 "repo": "OctoPrint-PrintScheduler",
                 "current": self._plugin_version,
-                "stable_branch": {"name": "Stable", "branch": "master", "comittish": ["master"]},
-                "prerelease_branches": [{"name": "Release Candidate", "branch": "rc", "comittish": ["rc", "master"]}],
+                "stable_branch": {"name": "Stable", "branch": "master", "commitish": ["master"]},
+                "prerelease_branches": [{"name": "Release Candidate", "branch": "rc", "commitish": ["rc", "master"]}],
                 "pip": "https://github.com/jneilliii/OctoPrint-PrintScheduler/archive/{target_version}.zip",
             }
         }
